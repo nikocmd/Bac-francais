@@ -10,7 +10,7 @@ export default function PrivacyPage() {
   return (
     <div className="max-w-3xl mx-auto px-6 py-16">
       <h1 className="text-3xl font-bold mb-2">Politique de confidentialité</h1>
-      <p className="text-[#6b7280] text-sm mb-10">Dernière mise à jour : avril 2025 — Conforme au RGPD et à la loi Informatique et Libertés</p>
+      <p className="text-[#6b7280] text-sm mb-10">Dernière mise à jour : novembre 2026 — Conforme au RGPD et à la loi Informatique et Libertés</p>
 
       <section className="mb-10">
         <h2 className="text-xl font-semibold mb-3">1. Responsable du traitement</h2>
@@ -61,6 +61,10 @@ export default function PrivacyPage() {
               <tr className="border-t border-[#1e1e2e]">
                 <td className="p-3">Envoi d'e-mails transactionnels (confirmation, réinitialisation)</td>
                 <td className="p-3">Exécution du contrat (art. 6.1.b RGPD)</td>
+              </tr>
+              <tr className="border-t border-[#1e1e2e]">
+                <td className="p-3">Envoi d'offres sur nos propres services aux utilisateurs inscrits (au plus quelques e-mails par an), avec un lien de désinscription dans chaque e-mail. Tu peux refuser ces e-mails dès l'inscription ou à tout moment.</td>
+                <td className="p-3">Intérêt légitime (art. 6.1.f RGPD et art. L34-5 du Code des postes et des communications électroniques)</td>
               </tr>
             </tbody>
           </table>

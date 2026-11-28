@@ -12,6 +12,7 @@ export default function RegisterPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [emailSent, setEmailSent] = useState(false);
+  const [noOffers, setNoOffers] = useState(false);
 
   async function handleRegister(e: React.FormEvent) {
     e.preventDefault();
@@ -23,7 +24,7 @@ export default function RegisterPage() {
     const { error } = await supabase.auth.signUp({
       email,
       password,
-      options: { data: { username } },
+      options: { data: { username, marketing_opt_out: noOffers } },
     });
     if (error) { setError(error.message); setLoading(false); return; }
     setEmailSent(true);
@@ -125,6 +126,11 @@ export default function RegisterPage() {
                 placeholder="6 caractères minimum"
               />
             </div>
+
+            <label className="flex items-start gap-2 text-xs text-[#a0b0d0] cursor-pointer">
+              <input type="checkbox" checked={noOffers} onChange={e => setNoOffers(e.target.checked)} className="mt-0.5 accent-[#1a9fff]" />
+              Je ne souhaite pas recevoir les offres de BacFrançaisAI par e-mail (tu peux aussi te désinscrire à tout moment depuis chaque e-mail).
+            </label>
 
             {error && (
               <div className="bg-red-500/10 border border-red-500/30 rounded-xl px-4 py-2.5 text-red-400 text-sm">
