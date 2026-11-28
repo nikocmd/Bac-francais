@@ -4,6 +4,7 @@ import { BookOpen, Mic, Library, GraduationCap, ArrowRight, CheckCircle, Crown, 
 import { createClient } from "@/lib/supabase/server";
 import { GUIDES } from "@/content/guides";
 import { ANALYSES } from "@/content/analyses";
+import { PROCEDES } from "@/content/procedes";
 
 const VITRINE_ANALYSE = {
   texte: `C'est un trou de verdure où chante une rivière,
@@ -329,11 +330,12 @@ export default async function Home() {
           <h2 className="text-3xl font-black text-white">Réviser le bac de français 2027</h2>
           <p className="text-[#6b7280] text-sm">Méthodes, fiches des œuvres au programme et analyses linéaires rédigées, en accès libre.</p>
         </div>
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {[
             { titre: "Méthodes", href: "/guides", tout: "Tous les guides", liens: GUIDES.filter((g) => !g.kind).map((g) => ({ href: `/guides/${g.slug}`, label: g.title.split(" : ")[0] })) },
             { titre: "Œuvres au programme", href: "/guides/oeuvres-programme-bac-francais-2027", tout: "La liste complète", liens: GUIDES.filter((g) => g.kind === "oeuvre").map((g) => ({ href: `/guides/${g.slug}`, label: g.title.split(" : ")[0] })) },
             { titre: "Analyses linéaires", href: "/analyses-lineaires", tout: "Toutes les analyses", liens: ANALYSES.map((a) => ({ href: `/analyses-lineaires/${a.slug}`, label: a.h1.split(" : ")[0] })) },
+            { titre: "Figures de style", href: "/figures-de-style", tout: "Toutes les figures", liens: PROCEDES.map((p) => ({ href: `/figures-de-style/${p.slug}`, label: p.nom })) },
           ].map((col) => (
             <div key={col.titre} className="p-6 rounded-2xl bg-[#0a1543]/60 border border-[#1a9fff]/20">
               <h3 className="text-base font-black text-white">{col.titre}</h3>

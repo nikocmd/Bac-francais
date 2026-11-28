@@ -25,7 +25,9 @@ export type Analyse = {
 const D = "2026-11-10";
 const DOUAI = "cahier-de-douai-rimbaud-bac-francais";
 
-export const ANALYSES: Analyse[] = [
+import { ANALYSES_DOUAI_2 } from "./analyses-douai-2";
+
+const ANALYSES_1: Analyse[] = [
   {
     slug: "ma-boheme-rimbaud",
     title: "Ma Bohème de Rimbaud : analyse linéaire complète (bac 2027)",
@@ -495,5 +497,7 @@ Belle hideusement d'un ulcère à l'anus.`,
     updated: D,
   },
 ];
+
+export const ANALYSES: Analyse[] = [...ANALYSES_1, ...ANALYSES_DOUAI_2];
 
 export const getAnalyse = (slug: string) => ANALYSES.find((a) => a.slug === slug);

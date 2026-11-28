@@ -186,6 +186,8 @@ export default function RootLayout({
             <span>·</span>
             <a href="/analyses-lineaires" className="hover:text-[#e8e8f0] transition-colors">Analyses linéaires</a>
             <span>·</span>
+            <a href="/figures-de-style" className="hover:text-[#e8e8f0] transition-colors">Figures de style</a>
+            <span>·</span>
             <a href="/privacy" className="hover:text-[#e8e8f0] transition-colors">Politique de confidentialité</a>
             <span>·</span>
             <a href="/terms" className="hover:text-[#e8e8f0] transition-colors">CGU</a>

@@ -14,6 +14,7 @@ export type Guide = {
 };
 
 import { OEUVRE_GUIDES } from "./oeuvres-guides";
+import { GRAMMAIRE_GUIDES } from "./grammaire-guides";
 
 const METHOD_GUIDES: Guide[] = [
   {
@@ -605,6 +606,6 @@ const METHOD_GUIDES: Guide[] = [
   },
 ];
 
-export const GUIDES: Guide[] = [...METHOD_GUIDES, ...OEUVRE_GUIDES];
+export const GUIDES: Guide[] = [...METHOD_GUIDES, ...GRAMMAIRE_GUIDES, ...OEUVRE_GUIDES];
 
 export const getGuide = (slug: string) => GUIDES.find((g) => g.slug === slug);

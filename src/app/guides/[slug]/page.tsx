@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { GUIDES, getGuide, type Guide } from "@/content/guides";
 import { ANALYSES } from "@/content/analyses";
+import { PROCEDES } from "@/content/procedes";
 
 const SITE = "https://bacfrancaisai.fr";
 
@@ -114,6 +115,17 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           )}
         </section>
       ))}
+
+      {g.slug === "procedes-stylistiques-bac-francais" && (
+        <section className="mt-12">
+          <h2 className="text-2xl font-black text-white">Fiches détaillées par figure de style</h2>
+          <ul className="mt-4 grid gap-2 sm:grid-cols-2 pl-5 list-disc marker:text-[#1a9fff]">
+            {PROCEDES.map((p) => (
+              <li key={p.slug}><Link href={`/figures-de-style/${p.slug}`} className="text-[#1a9fff] hover:text-[#00d9ff]">{p.nom}</Link></li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {analyses.length > 0 && (
         <section className="mt-12">
