@@ -26,6 +26,16 @@ export default function PremiumPage() {
   const [current, setCurrent] = useState<CurrentPlan>("free");
   const [checking, setChecking] = useState(true);
   const [error, setError] = useState("");
+  const [promo, setPromo] = useState("");
+
+  // Email campaigns link to /premium?promo=CODE. Keep the code across the login redirect.
+  useEffect(() => {
+    try {
+      const fromUrl = new URLSearchParams(window.location.search).get("promo")?.trim().toUpperCase() ?? "";
+      if (fromUrl) localStorage.setItem("promo", fromUrl);
+      setPromo(fromUrl || localStorage.getItem("promo") || "");
+    } catch {}
+  }, []);
 
   useEffect(() => {
     fetch("/api/usage")
@@ -42,9 +52,10 @@ export default function PremiumPage() {
       const res = await fetch("/api/stripe/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan }),
+        body: JSON.stringify({ plan, promo: plan === "premium" ? promo : undefined }),
       });
       if (res.status === 401) { window.location.href = "/login"; return; }
+      if (plan === "premium" && promo) { try { localStorage.removeItem("promo"); } catch {} }
       const data = await res.json();
       if (data.url) {
         window.location.href = data.url;
@@ -96,6 +107,13 @@ export default function PremiumPage() {
           </p>
         </div>
 
+        {promo === "BLACKFRIDAY" && !isBasic && (
+          <div className="max-w-2xl mx-auto rounded-2xl border-2 border-[#FFD700] bg-[#FFD700]/10 px-6 py-4 text-center">
+            <p className="text-[#FFD700] font-black uppercase tracking-widest text-sm">Black Friday</p>
+            <p className="mt-1 text-white font-bold">Code BLACKFRIDAY appliqué : le Premium passe à 10€/mois au lieu de 15€.</p>
+          </div>
+        )}
+
         <div className="grid gap-6 md:grid-cols-3 items-stretch">
 
           {/* Basic mensuel */}
@@ -132,7 +150,9 @@ export default function PremiumPage() {
             highlight
             title="Premium"
             badge="Illimité"
-            price={<><span className="text-4xl font-black text-white">15€</span><span className="text-[#a0b0d0]">/mois</span></>}
+            price={promo === "BLACKFRIDAY" && !isBasic
+              ? <><span className="text-xl font-bold text-[#6b7280] line-through mr-1">15€</span><span className="text-4xl font-black text-[#FFD700]">10€</span><span className="text-[#a0b0d0]">/mois</span></>
+              : <><span className="text-4xl font-black text-white">15€</span><span className="text-[#a0b0d0]">/mois</span></>}
             subtitle="Annulable à tout moment"
             features={PREMIUM_FEATURES}
             cta="Passer Premium"

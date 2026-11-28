@@ -15,7 +15,7 @@ export async function POST(request: Request) {
       return Response.json({ error: "Trop de requêtes." }, { status: 429 });
     }
 
-    const { plan } = await request.json();
+    const { plan, promo } = await request.json();
     const selected = PLANS[plan as PlanKey];
     if (!selected?.priceId) return Response.json({ error: "Offre invalide — recharge la page." }, { status: 400 });
 
@@ -59,15 +59,27 @@ export async function POST(request: Request) {
       return Response.json({ url: `${APP_URL}/premium/success` });
     }
 
-    const session = await stripe.checkout.sessions.create({
+    const base = {
       customer: customerId,
-      mode: "subscription",
+      mode: "subscription" as const,
       line_items: [{ price: selected.priceId, quantity: 1 }],
-      allow_promotion_codes: true,
       success_url: `${APP_URL}/premium/success`,
       cancel_url: `${APP_URL}/premium`,
       metadata: { supabase_uid: user.id, tier: selected.tier },
-    });
+    };
+
+    // A code from an email link is applied directly. If Stripe refuses it (expired, not a first
+    // subscription...), fall back to the normal page where the user can still type a code.
+    let session = null;
+    if (typeof promo === "string" && /^[A-Z0-9]{3,30}$/.test(promo)) {
+      const found = await stripe.promotionCodes.list({ code: promo, active: true, limit: 1 });
+      if (found.data[0]) {
+        session = await stripe.checkout.sessions
+          .create({ ...base, discounts: [{ promotion_code: found.data[0].id }] })
+          .catch(() => null);
+      }
+    }
+    if (!session) session = await stripe.checkout.sessions.create({ ...base, allow_promotion_codes: true });
 
     return Response.json({ url: session.url });
   } catch (err) {
